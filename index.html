@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Godinho's Contabilidade | Assessoria em Salto - SP</title>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-dark: #071426;
+      --gold: #c9a24d;
+      --gold-light: #e5c67b;
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #5a677a;
+      --border: #e2e8f0;
+      --whatsapp: #16a34a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Banner de demonstração */
+    .demo-bar {
+      background: #fef3c7;
+      color: #78350f;
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 8px 14px;
+      border-bottom: 1px solid #fde68a;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 31, 58, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201, 162, 77, 0.25);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      color: #fff;
+      text-decoration: none;
+    }
+    .brand strong { font-size: 1.05rem; letter-spacing: 0.04em; }
+    .brand span { font-size: 0.72rem; color: var(--gold-light); letter-spacing: 0.14em; text-transform: uppercase; }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 22px;
+    }
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+    nav a:hover { color: var(--gold-light); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.96; }
+    .btn-gold { background: var(--gold); color: var(--navy-dark); }
+    .btn-outline { border: 1px solid rgba(255,255,255,0.35); color: #fff; background: transparent; }
+    .btn-wa { background: var(--whatsapp); color: #fff; }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 85% 20%, rgba(201, 162, 77, 0.22), transparent 45%),
+                  linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #14355e 100%);
+      color: #fff;
+      padding: 72px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      border: 1px solid rgba(229, 198, 123, 0.4);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin-bottom: 16px; }
+    .hero p { color: #cbd5e1; font-size: 1.05rem; max-width: 58ch; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(201, 162, 77, 0.35);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .hero-card h2 { font-size: 1.1rem; color: var(--gold-light); margin-bottom: 12px; }
+    .hero-card li {
+      list-style: none;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.94rem;
+      color: #e2e8f0;
+    }
+    .hero-card li:last-child { border-bottom: none; }
+
+    /* Seções */
+    section { padding: 68px 0; }
+    .section-head { margin-bottom: 34px; }
+    .section-head span { color: var(--gold); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .section-head h2 { font-size: clamp(1.55rem, 2.8vw, 2.2rem); color: var(--navy); margin-top: 6px; }
+    .section-head p { color: var(--muted); max-width: 60ch; margin-top: 8px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(11, 31, 58, 0.04);
+    }
+    .card h3 { color: var(--navy); font-size: 1.12rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+
+    /* IR + Vagas */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .box-dark {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 14px;
+      padding: 30px;
+    }
+    .box-dark p { color: #cbd5e1; margin: 10px 0 20px; }
+
+    /* Contato */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+    label { font-size: 0.88rem; font-weight: 600; color: var(--navy); display: grid; gap: 6px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font: inherit;
+    }
+
+    .info-list p { margin-bottom: 10px; color: var(--muted); }
+    .info-list strong { color: var(--navy); }
+
+    footer {
+      background: var(--navy-dark);
+      color: #94a3b8;
+      padding: 28px 0;
+      font-size: 0.88rem;
+    }
+
+    .float-wa {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.35);
+    }
+
+    @media (max-width: 860px) {
+      nav ul { display: none; }
+      .hero-grid, .grid-3, .split, .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    Protótipo de teste (.html) preparado para apresentação à <strong>Godinho's Contabilidade</strong> — Salto/SP.
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <strong>GODINHO'S</strong>
+        <span>Contabilidade</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#ir">Imposto de Renda</a></li>
+          <li><a href="#vagas">Vagas</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-gold" href="#contato">Falar com Contador</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="tag">Salto • São Paulo</span>
+          <h1>Contabilidade clara, ágil e próxima para sua empresa crescer.</h1>
+          <p>
+            Assessoria fiscal, trabalhista e contábil, abertura e regularização de empresas,
+            CND de obras e declaração de Imposto de Renda com atendimento humano.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-wa" href="https://wa.me/5511963793407" target="_blank" rel="noopener">
+              Chamar no WhatsApp
+            </a>
+            <a class="btn btn-outline" href="#servicos">Ver serviços</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h2>Atendimento rápido</h2>
+          <ul>
+            <li>Abertura, alterações e baixa de CNPJ</li>
+            <li>Departamento fiscal e folha de pagamento</li>
+            <li>Certificado digital e CND de obras</li>
+            <li>Plantão e orientação de Imposto de Renda</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container">
+        <div class="section-head">
+          <span>Soluções</span>
+          <h2>O que o escritório resolve no dia a dia</h2>
+          <p>Estrutura pensada para transformar visitantes do Google e do Instagram em clientes qualificados.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Assessoria Fiscal e Contábil</h3>
+            <p>Escrituração, apuração de impostos, planejamento tributário e relatórios para tomada de decisão.</p>
+          </article>
+          <article class="card">
+            <h3>Abertura e Regularização</h3>
+            <p>Constituição de empresas, alterações contratuais, encerramento e suporte na regularização.</p>
+          </article>
+          <article class="card">
+            <h3>Trabalhista e Folha</h3>
+            <p>Rotinas de admissão, encargos, eSocial e acompanhamento próximo com a equipe.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ir" style="padding-top: 0;">
+      <div class="container split">
+        <div class="box-dark">
+          <span class="tag">Pessoa Física e Jurídica</span>
+          <h2 style="font-size: 1.6rem; margin-top: 8px;">Imposto de Renda sem dor de cabeça</h2>
+          <p>
+            Página dedicada para checklist de documentos, agendamento de atendimento presencial
+            ou online e envio rápido de dúvidas.
+          </p>
+          <a class="btn btn-gold" href="#contato">Solicitar orientação de IR</a>
+        </div>
+
+        <div class="card" id="vagas" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span style="color: var(--gold); font-weight: 700; font-size: 0.85rem; text-transform: uppercase;">
+              Trabalhe Conosco
+            </span>
+            <h2 style="color: var(--navy); font-size: 1.6rem; margin: 6px 0 10px;">
+              Captação de currículos organizada
+            </h2>
+            <p>
+              Em vez de depender apenas de postagens pontuais, o escritório pode manter uma área fixa
+              para vagas (como Assistente Fiscal) e triagem direta.
+            </p>
+          </div>
+          <div style="margin-top: 20px;">
+            <a class="btn btn-outline" style="color: var(--navy); border-color: var(--navy);" href="#contato">
+              Enviar currículo / Interesse
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container contact-grid">
+        <div class="info-list">
+          <div class="section-head" style="margin-bottom: 18px;">
+            <span>Localização</span>
+            <h2>Visite ou fale direto</h2>
+          </div>
+          <p><strong>Endereço:</strong> Rua Quintino Bocaiuva, nº 467 — Centro, Salto, São Paulo</p>
+          <p><strong>WhatsApp:</strong> (11) 96379-3407</p>
+          <p><strong>Instagram:</strong> @godinhos.contabilidade</p>
+        </div>
+
+        <form id="leadForm">
+          <label>
+            Seu nome
+            <input type="text" name="nome" required placeholder="Ex.: Mariana Silva" />
+          </label>
+          <label>
+            WhatsApp ou e-mail
+            <input type="text" name="contato" required placeholder="(11) 99999-9999" />
+          </label>
+          <label>
+            Assunto
+            <select name="assunto">
+              <option>Abertura de empresa</option>
+              <option>Trocar de contador / Assessoria mensal</option>
+              <option>Imposto de Renda</option>
+              <option>CND de obras / Certificado digital</option>
+              <option>Trabalhe conosco</option>
+            </select>
+          </label>
+          <label>
+            Mensagem
+            <textarea name="msg" rows="3" placeholder="Conte brevemente o que você precisa..."></textarea>
+          </label>
+          <button class="btn btn-gold" type="submit">Enviar para o WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+      <span>Godinho's Contabilidade — Exemplo de teste HTML</span>
+      <span>Salto / SP</span>
+    </div>
+  </footer>
+
+  <a class="btn btn-wa float-wa" href="https://wa.me/5511963793407" target="_blank" rel="noopener">
+    WhatsApp
+  </a>
+
+  <script>
+    document.getElementById("leadForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const texto =
+        `Olá! Vim pelo site da Godinho's Contabilidade.\n` +
+        `Nome: ${data.get("nome")}\n` +
+        `Contato: ${data.get("contato")}\n` +
+        `Assunto: ${data.get("assunto")}\n` +
+        `Mensagem: ${data.get("msg") || "-"}`;
+      const url = `https://wa.me/5511963793407?text=${encodeURIComponent(texto)}`;
+      window.open(url, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
